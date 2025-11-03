@@ -1,0 +1,254 @@
+catering 2. proba
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catering Cetina</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#fbfbfb;
+      --text:#1b1b1b;
+      --muted:#666;
+      --card:#ffffff;
+      --gold:#c7a15a;
+      --gold-strong:#b8923c;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+      --max: 1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .nav__inner{
+      max-width:var(--max); margin-inline:auto;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:1rem; padding: .9rem 1.25rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.75rem; font-weight:700; letter-spacing:.5px;
+    }
+    .brand__dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+    .menu{display:flex;gap:1.25rem}
+    .menu a{font-weight:500; color:#333; padding:.35rem .5rem; border-radius:10px}
+    .menu a:hover{background:rgba(0,0,0,.05)}
+
+    /* HERO */
+    .hero{
+      position:relative; isolation:isolate;
+      min-height:58vh; display:grid; place-items:center; overflow:hidden;
+      background:
+        radial-gradient(80rem 40rem at 10% -10%, rgba(199,161,90,.18), transparent 35%),
+        radial-gradient(60rem 30rem at 110% 10%, rgba(199,161,90,.12), transparent 35%),
+        linear-gradient(180deg, #fff 0%, #f7f5f1 100%);
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .hero::after{
+      content:""; position:absolute; inset:-30% -10% auto -10%; height:65%;
+      background:url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      opacity:.20; filter:blur(6px) saturate(1.1);
+      z-index:-1;
+    }
+    .hero__logo{
+      width:min(560px,80vw);
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,.25));
+      animation:fadeIn .9s ease forwards;
+    }
+    @keyframes fadeIn{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+
+    /* SECTIONS */
+    .section{max-width:var(--max); margin:0 auto; padding:72px 20px}
+    .section h2{
+      font-size:clamp(1.5rem,2.2vw,2.2rem);
+      font-weight:700; margin:0 0 14px; letter-spacing:.5px;
+    }
+    .section .lead{color:var(--muted); max-width:70ch; margin-bottom:22px}
+
+    /* SERVICES */
+    .cards{
+      display:grid; gap:22px;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      margin-top:28px;
+    }
+    .card{
+      background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+      transition:.25s transform, .25s box-shadow;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,.12)}
+    .card__img{height:180px; object-fit:cover}
+    .card__body{padding:18px}
+    .chip{
+      display:inline-block; font-size:.75rem; letter-spacing:.3px;
+      background:linear-gradient(135deg,var(--gold),var(--gold-strong));
+      color:#fff; padding:.25rem .6rem; border-radius:999px; margin-bottom:10px;
+    }
+    .card h3{margin:4px 0 6px; font-size:1.05rem}
+    .card p{color:#555; font-size:.95rem}
+
+    /* GALLERY */
+    .gallery{
+      display:grid; gap:12px;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      margin-top:24px;
+    }
+    .gallery img{
+      border-radius:14px; height:210px; object-fit:cover;
+      box-shadow:var(--shadow); transition:.25s transform, .25s box-shadow;
+    }
+    .gallery img:hover{transform:scale(1.02); box-shadow:0 18px 40px rgba(0,0,0,.12)}
+
+    /* CONTACT */
+    .contact{
+      display:grid; gap:22px; grid-template-columns:1.2fr .8fr;
+    }
+    .panel{
+      background:var(--card); border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;
+    }
+    .list{display:grid; gap:10px; margin-top:6px}
+    .list a{color:#222; font-weight:500}
+    .btn{
+      display:inline-block; margin-top:10px;
+      background:linear-gradient(135deg,var(--gold),var(--gold-strong));
+      color:#fff; padding:.85rem 1.15rem; border-radius:14px; font-weight:600;
+      box-shadow:0 10px 20px rgba(199,161,90,.25); transition:.25s transform, .25s box-shadow;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 16px 30px rgba(199,161,90,.3)}
+
+    /* FOOTER */
+    footer{
+      margin-top:70px; background:#111; color:#eee; padding:22px; text-align:center; font-size:.95rem;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px){
+      .contact{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav__inner">
+      <div class="brand"><span class="brand__dot"></span> Catering Cetina</div>
+      <nav class="menu">
+        <a href="#o-nama">O nama</a>
+        <a href="#usluge">Usluge</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Catering Cetina">
+    <img class="hero__logo hero__logo--hidden" alt="" style="display:none" />
+    <img class="hero__logo hero__logo--visible hero__logo--center hero__logo--shadow hero__logo--anim hero__logo--scale hero__logo--drop hero__logo--ready hero__logo--smooth hero__logo--loaded hero__logo--brand hero__logo--final hero__logo--clean hero__logo--gold hero__logo--lux hero__logo--active hero__logo--main hero__logo--focus hero__logo--top hero__logo--show hero__logo--fit hero__logo--safe hero__logo--nice hero__logo--cntr hero__logo--ok" 
+         src="https://i.ibb.co/9HngwvRH/cetina-logo-white.png" alt="Catering Cetina logo" />
+  </section>
+
+  <main>
+    <!-- O NAMA -->
+    <section id="o-nama" class="section">
+      <h2>O nama</h2>
+      <p class="lead">
+        <strong>Catering Cetina</strong> spaja tradicionalne okuse i modernu prezentaciju. Svježe, domaće i pripremljeno s ljubavlju.
+        Idealno za privatne zabave, vjenčanja i sve vrste evenata.
+      </p>
+    </section>
+
+    <!-- USLUGE -->
+    <section id="usluge" class="section">
+      <h2>Naše usluge</h2>
+      <div class="cards">
+        <!-- Kartica 1 -->
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Vjenčanja" />
+          <div class="card__body">
+            <span class="chip">Vjenčanja</span>
+            <h3>Elegantna posluživanja</h3>
+            <p>Učinite svoj dan posebnim uz vrhunski meni i besprijekornu uslugu.</p>
+          </div>
+        </article>
+        <!-- Kartica 2 -->
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1200&auto=format&fit=crop" alt="Eventi" />
+          <div class="card__body">
+            <span class="chip">Eventi</span>
+            <h3>Poslovni & privatni</h3>
+            <p>Profesionalna organizacija za sve vrste događanja.</p>
+          </div>
+        </article>
+        <!-- Kartica 3 -->
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?q=80&w=1200&auto=format&fit=crop" alt="Rođendani" />
+          <div class="card__body">
+            <span class="chip">Rođendani</span>
+            <h3>Nezaboravne proslave</h3>
+            <p>Slavimo s vama — ukusno, lijepo i detaljno planirano.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERIJA -->
+    <section id="galerija" class="section">
+      <h2>Galerija</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Catering jelo" />
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1200&auto=format&fit=crop" alt="Stolna postava" />
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Finger food" />
+        <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?q=80&w=1200&auto=format&fit=crop" alt="Deserti" />
+        <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=1200&auto=format&fit=crop" alt="Svečani stol" />
+        <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=1200&auto=format&fit=crop" alt="Gurmanska jela" />
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="section">
+      <h2>Kontakt</h2>
+      <div class="contact">
+        <div class="panel">
+          <p><strong>Telefon:</strong> <a href="tel:+385998544991">+385 99 8544 991</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@catering-cetina.hr">info@catering-cetina.hr</a></p>
+          <p><strong>Instagram:</strong> <a href="https://www.instagram.com/catering_cetina/" target="_blank">@catering_cetina</a></p>
+          <p><strong>Facebook:</strong> <a href="https://www.facebook.com/CateringCetina/?locale=hr_HR" target="_blank">Catering Cetina</a></p>
+          <a class="btn" href="https://wa.me/385998544991" target="_blank">Pošalji upit na WhatsApp</a>
+        </div>
+        <div class="panel">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Naš tim" style="border-radius:12px" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Catering Cetina — Okusi tradicije, posluženi s elegancijom
+  </footer>
+
+</body>
+</html>
